@@ -11,12 +11,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import LetterRow from '../components/LetterRow.astro';
 import TagFilter from '../components/TagFilter.astro';
 import ContactSection from '../components/ContactSection.astro';
-import { letters, tagCounts } from '../lib/collections';
+import { letters, articles, tagCounts, ARTICLES_PATH } from '../lib/collections';
 import { pageTitle, organisation, mailto } from '../lib/seo';
 import como from '../assets/dear-como.png';
 
 const entries = await letters();
 const tags = tagCounts(entries);
+// The way across to the longer pieces, the mirror of the link /articles/ has
+// back to here. Shown only once there is an article to go to.
+const hasArticles = (await articles()).length > 0;
 
 const description =
   'Dear CoMo answers the questions facilitators actually write in with: the '
@@ -61,6 +64,11 @@ const jsonLd = {
           'Dear CoMo,\n\n',
         )}>Ask CoMo a question</a>
       </div>
+      {hasArticles && (
+        <p class="hero-aside" data-test="faq-to-articles">
+          Want to go deeper than one question? <a href={ARTICLES_PATH}>Read our articles</a>.
+        </p>
+      )}
       </div>
     </div>
   </section>
@@ -90,6 +98,8 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
+  .hero-aside { margin: var(--space-6) 0 0; }
+  .hero-aside a { color: var(--color-ink); }
   .faq-hero { display: grid; gap: var(--space-8); }
   /* A stamp, not a photograph: the drawing has a white ground of its own, so
      the ring is what makes it a mark rather than a picture that failed to

@@ -2,10 +2,11 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PrevNext from '../../components/PrevNext.astro';
+import LetterRow from '../../components/LetterRow.astro';
 import ContactSection from '../../components/ContactSection.astro';
 import { Image } from 'astro:assets';
 import { formatDate, isoDate } from '../../lib/dates';
-import { letters, hrefOf, INDEX_PATH } from '../../lib/collections';
+import { letters, writing, hrefOf, related, INDEX_PATH } from '../../lib/collections';
 import { normaliseTags, tagSlug } from '../../lib/tags';
 import { excerpt } from '../../lib/excerpt';
 import { articleJsonLd, pageTitle, BOOK_URL } from '../../lib/seo';
@@ -15,17 +16,21 @@ export async function getStaticPaths() {
   // The same order the index shows, so "newer" and "older" mean what the
   // visitor just saw.
   const entries = await letters();
+  const everything = await writing();
   return entries.map((entry, i) => ({
     params: { slug: entry.id },
     props: {
       entry,
       prev: entries[i - 1] ? { href: hrefOf(entries[i - 1]), title: entries[i - 1].data.title } : undefined,
       next: entries[i + 1] ? { href: hrefOf(entries[i + 1]), title: entries[i + 1].data.title } : undefined,
+      // By shared topic, letters and articles alike: the same rule an article
+      // uses, so a letter is a way into the longer pieces and not a dead end.
+      more: related(entry, everything),
     },
   }));
 }
 
-const { entry, prev, next } = Astro.props;
+const { entry, prev, next, more } = Astro.props;
 const { Content } = await render(entry);
 const description = entry.data.seoMetadescription
   ?? entry.data.metaDescription
@@ -84,6 +89,14 @@ const jsonLd = articleJsonLd({
         </p>
         <p><a class="btn btn--inverse" href={BOOK_URL} rel="noopener">Buy the book</a></p>
       </div>
+      {more.length > 0 && (
+        <section class="letter-related" data-test="letter-related" aria-labelledby="read-next">
+          <h2 id="read-next">Read next</h2>
+          <ol class="related-list">
+            {more.map((e) => <LetterRow entry={e} level={3} />)}
+          </ol>
+        </section>
+      )}
       <PrevNext prev={prev} next={next} label="More letters" />
     </div>
   </article>
@@ -94,4 +107,7 @@ const jsonLd = articleJsonLd({
 
 <style>
   .letter { padding-block: var(--space-12); }
+  .letter-related { margin-top: var(--space-12); }
+  .letter-related h2 { margin-top: 0; font-size: var(--text-xl); }
+  .related-list { list-style: none; margin: 0; padding: 0; border-top: 4px solid var(--color-ink); }
 </style>

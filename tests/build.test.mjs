@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { DIST, htmlFiles, read, urlOf, dirSize } from './helpers.mjs';
 
 const pages = htmlFiles();
@@ -207,6 +208,71 @@ test('a long workshop page carries its contents and a following booking bar', ()
     const barAt = html.indexOf('js-book-bar');
     const contactAt = html.indexOf('data-test="contact"');
     assert.ok(barAt > contactAt, `${urlOf(f)} puts the booking bar before the contact section`);
+  }
+});
+
+test('the articles index is built, and the menu leads to it', () => {
+  // Built with no articles published too: that is how the section shipped,
+  // and an index that says "on its way" beats a menu item that 404s.
+  const idx = join(DIST, 'articles', 'index.html');
+  assert.ok(existsSync(idx), '/articles/ was not built');
+  const home = read(join(DIST, 'index.html'));
+  assert.match(home, /<a[^>]+href="\/articles\/"/, 'the menu has no link to /articles/');
+});
+
+test('a reader can find the writing from the home page and cross between the two sections', (t) => {
+  // The menu alone was the only way in, and on a phone the menu is a
+  // hamburger. Somebody who has just read the book and wants more of it lands
+  // on the home page, so the home page has to point at the writing, and each
+  // section has to lead to the other.
+  const arts = pages.filter((f) => /\/articles\/[^/]+\/index\.html$/.test(f));
+  const home = read(join(DIST, 'index.html'));
+  assert.match(home, /data-test="home-writing"/, 'the home page does not point at the writing');
+  assert.match(home, /data-test="home-writing"[\s\S]*?href="\/faq\/"/, 'the home page has no way to Dear CoMo');
+  if (arts.length === 0) {
+    t.skip('no article is published yet; the cross-links run from the first one on');
+    return;
+  }
+  assert.match(home, /data-test="home-writing"[\s\S]*?href="\/articles\/"/, 'the home page has no way to the articles');
+  const faq = read(join(DIST, 'faq', 'index.html'));
+  assert.match(faq, /data-test="faq-to-articles"[\s\S]*?href="\/articles\/"/, 'Dear CoMo has no way to the articles');
+  // A letter that shares a topic with an article offers it under "Read next",
+  // so a letter is a way into the longer pieces and not a dead end.
+  const letters = pages.filter((f) => /\/dear-como\/[^/]+\/index\.html$/.test(f)).map(read);
+  assert.ok(letters.some((html) => /data-test="letter-related"[\s\S]*?href="\/articles\//.test(html)),
+    'no letter leads to an article, not even one sharing a topic');
+});
+
+test('an article page carries what a long read needs', (t) => {
+  // See the head of src/pages/articles/[slug].astro for why each of these is
+  // there. Every one is easy to lose in a restyle and invisible on a short
+  // piece, which is why they are checked on every article rather than one.
+  const arts = pages.filter((f) => /\/articles\/[^/]+\/index\.html$/.test(f));
+  if (arts.length === 0) {
+    t.skip('no article is published yet; this runs from the first one on');
+    return;
+  }
+  for (const f of arts) {
+    const html = read(f);
+    const u = urlOf(f);
+    assert.match(html, /data-test="article-byline"/, `${u} has no byline`);
+    assert.match(html, /data-test="article-reading-time"[^>]*>\d+ min read</, `${u} has no reading time`);
+    // Its label is "Article", never "Dear CoMo": the letter template's words
+    // on an article are the mistake this page exists to avoid.
+    assert.ok(!/All of Dear CoMo|More letters|Every letter is grounded/.test(html),
+      `${u} still speaks as a Dear CoMo letter`);
+    // The contents point at headings that are really there.
+    const toc = html.match(/data-test="article-toc"[\s\S]*?<\/nav>/)?.[0];
+    if (toc) {
+      for (const [, slug] of toc.matchAll(/href="#([^"]+)"/g)) {
+        assert.ok(html.includes(`id="${slug}"`), `${u} lists #${slug}, which is not on the page`);
+      }
+    }
+    // A table scrolls by itself, inside a region a keyboard can reach.
+    for (const m of html.matchAll(/<table\b/g)) {
+      const before = html.slice(Math.max(0, m.index - 200), m.index);
+      assert.match(before, /class="table-scroll" tabindex="0" role="region"/, `${u} has a table with no scroll wrapper`);
+    }
   }
 });
 
