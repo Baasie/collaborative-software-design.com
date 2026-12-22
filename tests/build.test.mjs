@@ -220,6 +220,29 @@ test('the articles index is built, and the menu leads to it', () => {
   assert.match(home, /<a[^>]+href="\/articles\/"/, 'the menu has no link to /articles/');
 });
 
+test('a reader can find the writing from the home page and cross between the two sections', (t) => {
+  // The menu alone was the only way in, and on a phone the menu is a
+  // hamburger. Somebody who has just read the book and wants more of it lands
+  // on the home page, so the home page has to point at the writing, and each
+  // section has to lead to the other.
+  const arts = pages.filter((f) => /\/articles\/[^/]+\/index\.html$/.test(f));
+  const home = read(join(DIST, 'index.html'));
+  assert.match(home, /data-test="home-writing"/, 'the home page does not point at the writing');
+  assert.match(home, /data-test="home-writing"[\s\S]*?href="\/faq\/"/, 'the home page has no way to Dear CoMo');
+  if (arts.length === 0) {
+    t.skip('no article is published yet; the cross-links run from the first one on');
+    return;
+  }
+  assert.match(home, /data-test="home-writing"[\s\S]*?href="\/articles\/"/, 'the home page has no way to the articles');
+  const faq = read(join(DIST, 'faq', 'index.html'));
+  assert.match(faq, /data-test="faq-to-articles"[\s\S]*?href="\/articles\/"/, 'Dear CoMo has no way to the articles');
+  // A letter that shares a topic with an article offers it under "Read next",
+  // so a letter is a way into the longer pieces and not a dead end.
+  const letters = pages.filter((f) => /\/dear-como\/[^/]+\/index\.html$/.test(f)).map(read);
+  assert.ok(letters.some((html) => /data-test="letter-related"[\s\S]*?href="\/articles\//.test(html)),
+    'no letter leads to an article, not even one sharing a topic');
+});
+
 test('an article page carries what a long read needs', (t) => {
   // See the head of src/pages/articles/[slug].astro for why each of these is
   // there. Every one is easy to lose in a restyle and invisible on a short
