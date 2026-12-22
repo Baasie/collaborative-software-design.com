@@ -1,7 +1,7 @@
 ---
 title: "\"Collaboration\" is a container concept: making Team Topologies interaction modes specific"
 section: "articles"
-status: "Done"
+status: "Published"
 publishDate: 2026-12-22
 tags: ["Ubiquitous Language", "Behavioural Patterns", "Team Dynamics", "Organizational Change", "Cognitive Bias"]
 authors: ["Evelyn van Kelle", "Kenny Baas-Schwegler"]
