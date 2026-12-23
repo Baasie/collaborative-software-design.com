@@ -10,12 +10,13 @@ import type { Session } from './sessions';
 
 export type Letter = CollectionEntry<'writing'>;
 
-/** The statuses that mean "this is on the site".
+/** The status that means "this is on the site".
  *
  * The sync is the real gate (a row that is not live never becomes a file) so
- * this is a second belt for content committed before a status changed. `Done`
- * counts: the Dear CoMo board uses it for a letter that has run. */
-const LIVE = new Set(['Published', 'Done']);
+ * this is a second belt for content committed before a status changed. Only
+ * `Published`: `Scheduled` is finished but waiting for its date, and the
+ * go-live flow in n8n publishes it on the day. See docs/content-model.md. */
+const LIVE = new Set(['Published']);
 
 /** Where the column lives.
  *

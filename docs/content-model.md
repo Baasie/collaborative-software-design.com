@@ -17,15 +17,41 @@ articles' index at `/articles/`, articles at `/articles/<slug>/`
 | `Question` | title | `title` | The reader's question. It is the page's h1, because that is the form the column takes. |
 | `Category` | select | `section` | `Dear Como` → `dear-como`, `Article` → `articles`. **Decides the URL.** |
 | `Slug` | text | *the filename* | And therefore the address. Required: a published row without one is reported, not guessed at. |
-| `Status` | status | `status` | `Published` and `Done` are live. Anything else is not. |
-| `Publish date` | date | `publishDate` | Sorts the index. An undated row sorts last, never first. |
+| `Status` | status | `status` | Only `Published` is live. `Scheduled` is finished and waiting for its Publish date; see [Scheduling](#scheduling). |
+| `Publish date` | date | `publishDate` | Sorts the index. An undated row sorts last, never first. On a `Scheduled` row, also the day it goes live. |
 | `Tags` | multi-select | `tags` | Normalised by `src/lib/tags.ts` on the way in. |
 | `Authors` | multi-select | `authors` | An article's byline. Matched by name against `AUTHORS` in `src/lib/seo.ts` for the portrait and bio. Empty on a letter: CoMo signs those. |
-| `Announced` | checkbox | *not read* | Ticked by the n8n social poller once a letter's Buffer drafts exist. The site ignores it. |
+| `Announced` | checkbox | *not read* | Ticked by the n8n social poller once a letter's or article's Buffer drafts exist. The site ignores it. Untick it to have the drafts made again. |
 | `Featured Image` | file | `featuredImage` | Downloaded next to the entry and optimised at build time. |
 | `Meta Description` | text | `metaDescription` | What the card and the search result say. |
 | `Focus keyphrase` | text | `focusKeyphrase` | Editorial only; nothing branches on it. |
 | `Canonicle URL (optional)` | url | `canonical` | For a piece published elsewhere first. |
+
+### Scheduling
+
+The statuses run **Not started → In progress → Ready for Review → Scheduled →
+Published**, and only the last one is on the site.
+
+`Scheduled` means finished and dated. Nothing here publishes it: the sync
+treats it like any other unfinished row. The **Dear Como go-live** flow in n8n
+runs at 07:00 Amsterdam time, and for every Scheduled row whose Publish date is
+today or earlier it either:
+
+- sets it to `Published` and sends `repository_dispatch` (`content-published`)
+  to this repository, so the sync runs within minutes instead of waiting for a
+  cron GitHub fires three to seven hours apart; or
+- sets it back to `Ready for Review` and leaves a **comment on the Notion page**
+  saying what is missing. A page needs a Slug, a Category the site has a
+  section for, a Publish date and a Meta Description, and an article also needs
+  Authors.
+
+The Buffer drafts are not part of that flow. The **Dear Como social poller**
+makes them for any Published row once its page is actually served, which is
+why setting `Published` by hand still gets them too.
+
+The option used to be called `Done`, and `Done` was live. That is why a
+finished piece went out the hour it was ticked whatever date it carried. It was
+renamed in December 2026, when no row was on it.
 
 ### Why the index and the letters are at different addresses
 

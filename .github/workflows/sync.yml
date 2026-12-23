@@ -11,6 +11,13 @@
 name: Sync from Notion
 
 on:
+  # The "Dear Como go-live" flow in n8n sends this the moment it publishes a
+  # Scheduled piece, at 07:00 on its Publish date. Without it the piece would
+  # wait for the cron below, which GitHub runs three to seven hours apart on
+  # this repository. One signal at the moment of publishing, not a clock: the
+  # cron stays the backstop for ordinary edits.
+  repository_dispatch:
+    types: [content-published]
   schedule:
     # Hourly. GitHub drops and delays scheduled runs on a quiet repository, so
     # treat this as a backstop rather than a clock: it is expected to run late.
