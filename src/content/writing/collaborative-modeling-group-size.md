@@ -20,5 +20,4 @@ So, here's my advice: when you're using collaborative modeling for design activi
 
 The sweet spot for effective decisions, remember, is **5-7**. But for discovery, the more the merrier! Just know when to converge and when to diverge, and you'll be well on your way to a successful collaboration.
 
-XoXo,
-CoMo
+XoXo CoMo

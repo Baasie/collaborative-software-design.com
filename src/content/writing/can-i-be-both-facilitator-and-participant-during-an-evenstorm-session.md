@@ -22,4 +22,4 @@ If you do decide to facilitate while participating, focus on expressing your own
 
 In short, it’s possible to wear both hats, but it’s not without its challenges. The higher the stakes or the larger the group, the more beneficial it is to bring in a dedicated facilitator. Sometimes, the best way to support your team is to step back and let someone else guide the process.
 
-XoXo, Como
+XoXo CoMo

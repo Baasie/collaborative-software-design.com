@@ -18,13 +18,13 @@ What we keep noticing is that the same thing happens one level down. Drawing a s
 
 ## Three words everyone nods at
 
-Team Topologies describes three ways teams could interact. Take the descriptions from the Team Topologies book and mark every phrase that makes you think: yes, that is true, but what do we mean by it? And what would it mean in different contexts? There’s a lot to look into when doing that exercise. A few examples:
+Team Topologies describes three ways teams could interact. Take the descriptions and team behaviours from the Team Topologies book (chapter 7) and mark every phrase that makes you think: yes, that is true, but what do we mean by it? And what would it mean in different contexts? There’s a lot to look into when doing that exercise. A few examples:
 
-| Interaction mode | What the description says | What it leaves open |
-| --- | --- | --- |
-| **Collaboration** | Teams work closely with other teams for a defined period, when a high degree of adaptability or discovery is needed. | Does "closely" mean we sit next to each other all day? That we have a lot of meetings? That everything goes into a document first?   What do we mean with a ‘high degree of adaptability or discovery’? What does that look like? Who’s involved?  |
-| **X-as-a-Service** | A natural model after collaboration has discovered suitable boundaries. Clear ownership, a good developer experience, managed as a product. | When is ownership considered clear? What is ownership is a specific context? And when we all agree that ownership of X lies with that team. And then this team sees it slightly differently than that team. What do we do?  What are suitable boundaries? How do we define them? With whom?   A good developer experience is measured by what? What should it result in? |
-| **Facilitating** | One team helps another, with a focus on the quality of the interaction. Temporary. | What does helping look like here, and what does quality of interaction mean for these two teams? |
+| Interaction mode | What the book describes | Team behaviour in the book | What it leaves open |
+| --- | --- | --- | --- |
+| **Collaboration** | Two teams work closely together for a defined period to discover new patterns, approaches and limitations. | "High interaction and mutual respect" | Does "closely" mean we sit together all day, or that we have a lot of meetings? How much interaction is high? What does respect look like to you, and to them? |
+| **X-as-a-Service** | One team consumes something another team provides. Responsibilities are clear, and the service is as easy to consume as possible. | "Emphasize the user experience" | When is a responsibility clear, and to whom? What if the two teams see it differently? Easy for whom, and how would we notice? |
+| **Facilitating** | One team helps another to learn or adopt new approaches for a defined period, so it becomes self-sufficient. | "Help and be helped" | What does helping look like here? What does being helped look like? When is a team self-sufficient? |
 
 We call these **container concepts**: a concept everyone agrees on and no one agrees on the meaning of. Clear enough to nod at, vague enough to disagree about later. Ownership, autonomy and resistance are the classics. The interaction modes belong on the same list.
 
@@ -39,6 +39,8 @@ So a mode on the map is your starting point. It is never your end point. Collabo
 To make a container concept specific, we go to behaviour. And behaviour is itself a word we all think we understand. We use Skinner's definition: behaviour is what an organism does, or better, what another organism observes it doing. It is what you can see someone do or hear someone say.
 
 A simple test. Imagine Evelyn turns to Kenny and says: "Kenny, take ownership." Can he do that, right now? Not really. So it is not a behaviour. Underneath "ownership" sit many different behaviours, and that is exactly what makes it hard to agree on.
+
+Now try the team behaviours from the book. Imagine Evelyn says: "Kenny, show mutual respect." Can he do that, right now? For one team, respect means hearing early that an API will change. For the other, it means not being interrupted mid-sprint. The book calls these behaviours "styles", and that is a good word for them. A style gives you a direction. It does not yet tell you what we would see someone do.
 
 The same goes for who is involved. "They" and "we" come up a lot in these conversations. Be as specific as you can about which role, which team and which person you mean.
 
@@ -57,6 +59,16 @@ For an interaction mode that means two questions:
 Once a group does this, the result quickly stops being "ownership" or "better collaboration". We hear things like: the result must be that we can configure this cloud service ourselves. Or: the result is a working server we can continue with. We have seen a group write out twelve steps, with who is involved and what has to happen in each. That goes a lot further than "we need to align with each other".
 
 Team Topologies offers a related tool, the **Team API**: a description of how to interact with a team, covering things like its code, documentation, ways of working, communication and what it is working on. It even asks questions that come close to behaviour, such as how the team responds to pull requests from others. The published Team API template goes a step further and lets a team list the teams it interacts with, including the interaction mode, the purpose and the duration. That is a good start, and the purpose comes close to what we call the result. But a Team API is written by one team. Whether the other team reads that purpose the same way, and what both need to do to get there, is still a conversation between those two teams.
+
+So take the style from the book as your starting point, and ask both questions. It could look like this:
+
+| Style in the book | What should it result in here? | What could we see or hear? |
+| --- | --- | --- |
+| **High interaction and mutual respect** | We know which team owns which part of the new API | Two developers, one from each team, pair on the API every Tuesday. When someone disagrees with a proposal, they say so in that session. |
+| **Emphasize the user experience** | A team can configure the service without asking us | A platform engineer watches a developer from the other team set it up, and writes down where they get stuck. |
+| **Help and be helped** | The team can run its own EventStorming | The enabling team facilitates the first session. A team member facilitates the second, and asks for feedback afterwards. |
+
+These are examples, not guidelines to copy. Your teams will need other results, and so other behaviours.
 
 ## Start with the undefined ones
 
@@ -92,7 +104,7 @@ And do it with the people in the flow. When an organisation tells us they want t
 
 3. **Specify the result** for that spot in the model, without container concepts.
 
-4. **Specify the behaviours** that would help achieve it, and who shows them.
+4. **Specify the behaviours** that would help achieve it, and who shows them. Use the team behaviours in chapter 7 of the Team Topologies book as a starting point, and keep asking: could we see or hear this?
 
 5. **Take it to the other team.** Do they recognise it?
 

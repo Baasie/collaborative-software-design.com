@@ -20,5 +20,4 @@ These methods are great for showing the benefits of collaborative modeling witho
 
 Keep modeling, keep asking those sharp questions, and watch your influence grow. Want to dig deeper? Chapter 4 of our book has all the details!
 
-XoXo,
-CoMo
+XoXo CoMo

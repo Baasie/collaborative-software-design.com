@@ -23,6 +23,4 @@ Here's what you're really doing: you're not breaking your job description. You'r
 
 Keep modeling, keep asking those sharp questions, and watch your influence grow. Want to dig deeper? Chapter 4 of our book has all the details on Secret and Guerrilla Modelling!
 
-XoXo,
-
-CoMo
+XoXo CoMo

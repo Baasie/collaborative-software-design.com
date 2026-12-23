@@ -20,4 +20,4 @@ Long story short: there is lots to observe and uncover here. We would advise you
 
 And don’t forget to dive specifically into chapter 6, 7, and 8 of our book. Which dive further into these social dynamics.
 
-XoXo, Como
+XoXo CoMo

@@ -31,5 +31,4 @@ One more thing: you are allowed to want to build. Your tiredness is not resistan
 
 If you want to dig deeper into behavior and how to influence an environment, chapters 6, 7 and 8 of our book are a good place to start.
 
-XoXo,
-CoMo
+XoXo CoMo
