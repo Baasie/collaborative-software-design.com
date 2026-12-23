@@ -353,9 +353,14 @@ const WRITING_DIR = 'writing';
 /** A file this run deliberately did not rewrite. See `files` in `runContent`. */
 const QUARANTINED = Symbol('quarantined');
 
-/** The statuses that put a row on the site. `Done` counts alongside
- *  `Published`: the board uses it for a letter that has run. */
-const LIVE_STATUSES = ['Published', 'Done'];
+/** The status that puts a row on the site. One, on purpose.
+ *
+ *  `Done` used to count too, and that was the problem: a finished piece went
+ *  live within the hour whatever Publish date it carried. The option is now
+ *  `Scheduled`, which means finished and dated, and the "Dear Como go-live"
+ *  flow in n8n is what turns it into `Published` on its day. A Scheduled row is
+ *  not live here, and that is the whole of how scheduling works. */
+const LIVE_STATUSES = ['Published'];
 const STATUS_KIND: StatusKind = 'status';
 
 /** Read a URL property, and never hand the build a value it will refuse. */

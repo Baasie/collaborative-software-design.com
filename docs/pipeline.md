@@ -2,7 +2,9 @@
 
 ```
 Notion  ──sync.yml (hourly)──▶  src/content/*.md  ──deploy.yml──▶  the host
-                                     (committed)
+   ▲        ▲                        (committed)
+   │        └── repository_dispatch, from n8n "Dear Como go-live" at 07:00
+   └── n8n sets Scheduled → Published on the Publish date
 ```
 
 Two workflows, and the split matters: **the deploy never talks to Notion.** The
@@ -11,7 +13,15 @@ a bad afternoon at Notion cannot stop a release.
 
 ## sync.yml
 
-Runs hourly, and on demand. It is the only thing that writes `src/content/`.
+Runs hourly, on demand, and on a `repository_dispatch` of type
+`content-published`. It is the only thing that writes `src/content/`.
+
+The dispatch comes from the **Dear Como go-live** flow in n8n, once each
+morning it has published something (see "Scheduling" in
+[content-model.md](content-model.md#scheduling)). GitHub runs the hourly cron
+three to seven hours apart on this repository, so without it a piece published
+at 07:00 might not be on the site until the afternoon. Losing a dispatch costs
+latency, never correctness: the next cron run finds the piece anyway.
 
 1. `sync-notion.ts content --write`: the `Dear CoMo Content` database.
 2. `sync-notion.ts trainings --write`: the child pages of `Workshops`.

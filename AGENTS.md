@@ -176,6 +176,7 @@ feed, and an `Authors` field in Notion for the byline. See
 | Symptom | Where to look |
 |---|---|
 | A letter is published in Notion but not on the site | The **sync** run in GitHub Actions, under "Needs a person": a published row with no Slug, or with a Category the site has no section for |
+| A Scheduled piece is not on the site on its Publish date | First the Notion page: the **Dear Como go-live** flow in n8n (07:00) leaves a comment there and moves it back to Ready for Review when something is missing. Otherwise that flow's executions in n8n, then the `repository_dispatch` run of **Sync from Notion** it should have started |
 | A field is quietly missing from every generated file | The `notion-schema-drift` alert, same place. A property the sync reads was renamed or retyped, so the read returns nothing and the run commits without it. Change the code first, then the Notion property |
 | An address stopped working | `npm run build && npm run check:urls`. If it passes, the address was never in `data/live-urls.txt`. Which is the bug |
 | CI is red on `main` after a content commit | The sync commits and deploys as separate jobs. Check which failed before assuming the content is wrong |

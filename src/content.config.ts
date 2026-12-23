@@ -48,7 +48,7 @@ const writing = defineCollection({
        *  takes. On an article it is simply the headline. */
       title: z.string(),
       section: z.enum(['dear-como', 'articles']),
-      status: z.string(), // Not started | In progress | Ready for Review | Done | Published
+      status: z.string(), // Not started | In progress | Ready for Review | Scheduled | Published
       publishDate: z.coerce.date().optional(),
       tags: z.array(z.string()).default([]),
       /** Notion's `Authors`: the byline of an article, by name. Matched
